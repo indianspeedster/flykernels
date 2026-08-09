@@ -98,9 +98,11 @@ Hard-won facts that apply beyond the first kernel:
   region past the output, fill it with a sentinel, assert it survives. A
   correctness check on the output alone passes happily while a kernel writes
   past the end (`flykernels/checks.py`).
-- **The predication idiom in `FlyDSL/examples/01-vectorAdd.py` is broken in
-  flydsl 0.3.0** and silently writes out of bounds. Coordinate tensors from
-  `make_identity_layout` do not tile correctly under `flat_divide`.
+- **The predication idiom in
+  [`examples/01-vectorAdd.py`](https://github.com/ROCm/FlyDSL/blob/main/examples/01-vectorAdd.py)
+  is broken in flydsl 0.3.0** and silently writes out of bounds. Coordinate
+  tensors from `make_identity_layout` do not tile correctly under
+  `flat_divide`.
 - **Copy predicates are per atom, not per element.** A 128-bit atom that is half
   in bounds still moves all its elements, so the vector width has to divide the
   extent.
