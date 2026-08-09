@@ -90,7 +90,7 @@ def _build(torch_dtype):
     one stable JIT cache entry — instead of building a fresh closure each time.
     """
     elem_ty = FX_DTYPE[torch_dtype]  # noqa: F841
-    atom_bits = elem_ty.width 
+    atom_bits = elem_ty.width
 
     @flyc.kernel
     def relu_kernel(X: fx.Tensor, Y: fx.Tensor):

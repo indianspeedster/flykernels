@@ -35,6 +35,11 @@ straddles the 256 MB last-level cache. Every module's docstring carries its own
 measurements and reasoning; the negative results are documented as carefully as
 the wins.
 
+Treat the "% of peak" column as a lower bound on how good these are. It divides
+by the HBM3E datasheet figure, and no kernel reaches a datasheet figure —
+[`flykernels/peak.py`](flykernels/peak.py) measures what the machine will
+actually give you, so the ladder can be scored against that instead.
+
 ## Layout
 
 ```
@@ -45,6 +50,7 @@ flykernels/
     v1_naive.py       ... through v5_nontemporal.py
   bench.py            timing / bandwidth / dispatch-overhead helpers
   checks.py           guard-region helpers for catching OOB writes
+  peak.py             pure-copy kernel: what the machine can actually do
 tests/                correctness vs the torch operator, swept over every version
 bench/                performance vs the torch operator, one column per version
 ```
@@ -65,7 +71,14 @@ pytest tests/ -q -k out_of_bounds       # just the guard-region tests
 python bench/bench_relu.py              # all versions vs torch, all dtypes
 python bench/bench_relu.py --dtype bf16 --iters 200
 python bench/sweep_relu.py              # working-set and launch-geometry sweeps
+python bench/bench_copy.py              # the machine's real ceiling — run this first
 ```
+
+`bench_copy.py` brackets the achievable bandwidth with a read-only, a
+write-only and two copy measurements, then reports the ReLU ladder's best as a
+fraction of the copy peak rather than of the datasheet number. Copy is the right
+reference because ReLU's 1:1 read:write mix pays for DRAM bus turnaround and a
+read-only kernel does not.
 
 The first run of any kernel JIT-compiles it (a few seconds); results cache in
 `~/.flydsl/cache`. `FLYDSL_RUNTIME_ENABLE_CACHE=0` disables that,

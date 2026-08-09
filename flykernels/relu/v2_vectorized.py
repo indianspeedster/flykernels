@@ -104,7 +104,7 @@ def _build(torch_dtype, vec):
     """
     elem_ty = FX_DTYPE[torch_dtype]  # noqa: F841
     #vec = 128 // elem_ty.width
-    atom_bits = vec * elem_ty.width 
+    atom_bits = vec * elem_ty.width
 
 
     @flyc.kernel

@@ -36,7 +36,6 @@ import torch
 
 import flydsl.compiler as flyc
 import flydsl.expr as fx
-
 from flykernels.relu.common import FX_DTYPE
 
 NAME = "v4_buffer"
