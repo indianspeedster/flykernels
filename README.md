@@ -17,6 +17,12 @@ which walks the ReLU ladder rung by rung and explains what each step was worth.
 Measured on an **AMD Instinct MI350X VF** (gfx950, CDNA4), ROCm 7.2,
 `flydsl` 0.3.0, `torch` 2.13.0+rocm7.2.
 
+> **These are my own measurements, taken on a single machine for my own
+> learning.** Nothing in this repository is endorsed, reviewed, or verified by
+> AMD, and none of these numbers should be read as official performance claims
+> for any AMD product. It is one person's benchmark of one configuration — the
+> code is here precisely so you can run it yourself and disagree with me.
+
 ## The ReLU ladder
 
 bf16 8192×8192. Peak HBM3E bandwidth on this part is ~8000 GB/s.
